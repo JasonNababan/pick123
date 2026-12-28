@@ -1,0 +1,5 @@
+build/bin/
+build/windows/*.exe.manifest
+shots/
+*.syso
+.pick123.json

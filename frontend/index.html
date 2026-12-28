@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Pick123</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-screen="start">
+
+<svg id="marks" aria-hidden="true">
+  <symbol id="m1" viewBox="0 0 100 100"><path pathLength="1" d="M58 9C27 4 7 27 9 53c2 25 24 40 47 37 25-3 39-24 35-48C88 20 66 5 40 12"/></symbol>
+  <symbol id="m2" viewBox="0 0 100 100"><path pathLength="1" d="M8 62C22 34 34 33 47 51c12 17 26 18 45-13"/></symbol>
+  <symbol id="m3" viewBox="0 0 100 100"><path pathLength="1" d="M14 12C38 36 62 62 88 90"/><path pathLength="1" d="M87 10C64 35 38 62 12 89"/></symbol>
+</svg>
+
+<section id="start">
+  <div class="intro">
+    <h1>Drop your photos.<br>Press 1, 2 or 3.</h1>
+    <p>Drop a folder anywhere in this window. When you finish, every photo is waiting in its own folder.</p>
+    <div class="row">
+      <button class="main" id="choose">Choose a folder</button>
+      <button id="guide1">How it works</button>
+    </div>
+    <p class="error" id="startError" role="alert"></p>
+  </div>
+  <div class="strip" aria-hidden="true">
+    <figure class="f1"><svg class="mark good"><use href="#m1"/></svg><figcaption><b>1</b> Good</figcaption></figure>
+    <figure class="f2"><svg class="mark maybe"><use href="#m2"/></svg><figcaption><b>2</b> Maybe</figcaption></figure>
+    <figure class="f3"><svg class="mark bad"><use href="#m3"/></svg><figcaption><b>3</b> Bad</figcaption></figure>
+  </div>
+</section>
+
+<section id="sort">
+  <header>
+    <button id="back" title="Open another folder">Folders</button>
+    <strong id="folder"></strong>
+    <div id="bar" aria-hidden="true"><i class="good"></i><i class="maybe"></i><i class="bad"></i></div>
+    <span id="left"></span>
+    <button id="mapBtn">Light map <kbd>L</kbd></button>
+    <button id="guide2">Help <kbd>H</kbd></button>
+    <button class="main" id="finish">Finish <kbd>Enter</kbd></button>
+  </header>
+
+  <nav id="filters" aria-label="Show"></nav>
+
+  <main id="stage">
+    <img id="photo" alt="">
+    <svg id="stamp" class="mark"><use href="#m1"/></svg>
+    <div id="bulk"></div>
+    <div id="caption"></div>
+    <div id="note"></div>
+    <div id="map" hidden>
+      <canvas></canvas>
+      <div id="mapTip" hidden><img alt=""><span></span></div>
+    </div>
+  </main>
+
+  <aside id="panel">
+    <canvas id="hist" aria-label="Histogram"></canvas>
+    <div id="gauges"></div>
+    <p id="advice"></p>
+    <div id="keys">
+      <button data-tag="1" class="good"><kbd>1</kbd> Good</button>
+      <button data-tag="2" class="maybe"><kbd>2</kbd> Maybe</button>
+      <button data-tag="3" class="bad"><kbd>3</kbd> Bad</button>
+      <button id="undo"><kbd>Backspace</kbd> Undo</button>
+      <button id="zoom"><kbd>Z</kbd> Check focus</button>
+    </div>
+  </aside>
+
+  <footer id="film" aria-label="Photos"></footer>
+</section>
+
+<dialog id="help">
+  <h2>How it works</h2>
+  <ol>
+    <li><div class="pic p1"><span class="fold"></span></div><h3>Drop a folder</h3><p>JPG and PNG photos. RAW files with the same name move along with them.</p></li>
+    <li><div class="pic p2"><kbd class="good">1</kbd><kbd class="maybe">2</kbd><kbd class="bad">3</kbd></div><h3>Press a key</h3><p>1 good, 2 maybe, 3 bad. The next photo opens by itself.</p></li>
+    <li><div class="pic p3"><canvas id="miniMap"></canvas></div><h3>Let it find the bad ones</h3><p>Click Dark, Bright, Blurry or Look-alikes above the photo to see only those.</p></li>
+    <li><div class="pic p4"><span class="fold good"></span><span class="fold maybe"></span><span class="fold bad"></span></div><h3>Press Enter</h3><p>Photos move into Good, Maybe and Bad. Nothing is deleted, and you can undo it.</p></li>
+  </ol>
+  <table>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Look around without marking</td><td><kbd>Z</kbd></td><td>Zoom to 100% and move the mouse to check focus</td></tr>
+    <tr><td><kbd>Backspace</kbd></td><td>Undo the last mark</td><td><kbd>L</kbd></td><td>Light map: drag a box to pick photos by brightness and colour</td></tr>
+  </table>
+  <p class="tip">You can stop any time. Open the same folder later and your marks are still there. For a second round, drop the Maybe folder.</p>
+  <button class="main" data-close>Start sorting</button>
+</dialog>
+
+<dialog id="ask">
+  <h2>Move the photos?</h2>
+  <ul class="count"></ul>
+  <p id="askRest"></p>
+  <div class="row"><button class="main" id="go">Move photos <kbd>Enter</kbd></button><button data-close>Keep sorting <kbd>Esc</kbd></button></div>
+</dialog>
+
+<dialog id="done">
+  <h2>Sorted.</h2>
+  <ul class="count"></ul>
+  <p id="doneText"></p>
+  <div class="row"><button class="main" id="reveal">Open the folder</button><button id="unmove">Undo the move</button><button id="again">Sort another folder</button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

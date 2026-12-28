@@ -1,0 +1,13 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Pick123",
+  "outputfilename": "Pick123",
+  "author": { "name": "Jason Nababan" },
+  "info": {
+    "companyName": "Jason Nababan",
+    "productName": "Pick123",
+    "productVersion": "1.0.0",
+    "copyright": "MIT License",
+    "comments": "Sort photos with three keys"
+  }
+}

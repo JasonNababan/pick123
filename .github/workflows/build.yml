@@ -1,0 +1,51 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Test
+        run: |
+          go mod tidy
+          go test ./...
+      - name: Build the app
+        shell: bash
+        run: |
+          V=1.0.0; [[ "$GITHUB_REF" == refs/tags/v* ]] && V="${GITHUB_REF_NAME#v}"
+          echo "V=$V" >> "$GITHUB_ENV"
+          go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.5
+          wails build -s -skipbindings -m -trimpath -ldflags "-X main.version=$V"
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+          & "${env:ProgramFiles(x86)}\NSIS\makensis.exe" /V2 "/DVERSION=$env:V" installer\pick123.nsi
+          Get-ChildItem build\bin | Format-Table Name, Length
+      - name: Install it and sort photos
+        shell: pwsh
+        run: installer\smoke.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Pick123
+          path: |
+            build/bin/*.exe
+            shots/*.png
+            go.mod
+            go.sum
+      - name: Publish
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" build/bin/Pick123-Setup.exe build/bin/Pick123.exe --title "Pick123 $V" --notes-file docs/release.md
