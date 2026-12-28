@@ -43,6 +43,11 @@ jobs:
             shots/*.png
             go.mod
             go.sum
+      - name: Temporary look
+        shell: bash
+        run: |
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git checkout -q -b ci-look; git add -f shots go.mod go.sum; ls -la build/bin > shots/sizes.txt; git add -f shots; git commit -qm look; git push -qf origin ci-look
       - name: Publish
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash

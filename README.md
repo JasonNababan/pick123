@@ -64,4 +64,4 @@ These are hints. A dark photo can still be your best one, so nothing is marked u
 
 The app is Go with a plain HTML interface, packed by [Wails](https://wails.io). To try it on a Mac or Linux computer, run `go run . /path/to/photos` and open http://127.0.0.1:4123. Every push builds the installer on GitHub, installs it on a clean Windows machine and sorts test photos with it.
 
-MIT License. Font: [Barlow](https://github.com/jpt/barlow) (OFL). Demo photos: [scikit-image](https://scikit-image.org) and [scikit-learn](https://scikit-learn.org) sample images, including *china.jpg* by Danielle Buma and *flower.jpg* by dany13, CC BY 2.0.
+MIT License. Font: [Barlow](https://github.com/jpt/barlow) (OFL). Demo photos: [scikit-image](https://scikit-image.org) and [scikit-learn](https://scikit-learn.org) sample images, including photos by [danielbuechele](https://www.flickr.com/photos/danielbuechele/) and [vultilion](https://www.flickr.com/photos/vultilion/), CC BY 2.0, edited for the demo.
