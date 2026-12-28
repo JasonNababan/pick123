@@ -2,6 +2,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NAMES = { 1: "Good", 2: "Maybe", 3: "Bad" }, CLS = { 1: "good", 2: "maybe", 3: "bad" };
 
+const many = (n, word = "photo") => `${n} ${word}${n === 1 ? "" : "s"}`;
 let S = null; // the open folder
 const api = (path, body) => fetch("/api/" + path, { method: "POST", body: JSON.stringify(body || {}) }).then(r => r.json());
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return "1"; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
@@ -31,7 +32,7 @@ function open(r) {
   }));
   S.files.forEach((_, i) => drawFilmMark(i));
   setFilter("all");
-  if (r.skipped) toast(`${r.skipped} HEIC, WEBP or TIFF files cannot be opened and will stay where they are.`, 6000);
+  if (r.skipped) toast(`${many(r.skipped, "HEIC, WEBP or TIFF file")} cannot be opened here and will stay in the folder.`, 6000);
   poll(S);
 }
 const openPath = path => api("open", { path }).then(open);
@@ -128,7 +129,7 @@ function drawFilters() {
     for (const t of "123") {
       const b = document.createElement("button");
       b.textContent = NAMES[t]; b.className = CLS[t];
-      b.onclick = () => { mark(S.view, t); toast(`${S.view.length} photos marked ${NAMES[t]}. Backspace to undo.`); show(); };
+      b.onclick = () => { mark(S.view, t); toast(`${many(S.view.length)} marked ${NAMES[t]}. Backspace to undo.`); show(); };
       side.append(b);
     }
   }
@@ -387,7 +388,7 @@ function finish() {
   const n = drawBar();
   if (n.left === S.files.length) return toast("Nothing is marked yet. Press 1, 2 or 3 first.");
   $("#ask .count").innerHTML = counts(n);
-  $("#askRest").textContent = (n.left ? `${n.left} photos are not marked and stay where they are. ` : "") + "Nothing is deleted.";
+  $("#askRest").textContent = (n.left ? `${many(n.left)} not marked: ${n.left === 1 ? "it stays where it is" : "they stay where they are"}. ` : "") + "Nothing is deleted.";
   $("#ask").showModal();
 }
 async function move() {
@@ -400,7 +401,7 @@ async function move() {
   if (r.error) { show(); return toast(r.error, 6000); }
   $("#done .count").innerHTML = counts({ 1: r.good, 2: r.maybe, 3: r.bad });
   $("#doneText").textContent = r.errors.length
-    ? `${r.errors.length} files could not be moved and are still in the folder:\n` + r.errors.slice(0, 5).join("\n")
+    ? `${many(r.errors.length, "file")} could not be moved:\n` + r.errors.slice(0, 5).join("\n")
     : `They are inside "${S.name}", in the folders Good, Maybe and Bad.`;
   $("#unmove").disabled = false;
   $("#done").showModal();
@@ -481,7 +482,7 @@ function toast(msg, ms = 2600) {
 }
 
 window.runtime?.OnFileDrop?.((x, y, paths) => { if (paths.length) saving.then(() => openPath(paths[0])); }, false);
-api("start").then(r => {
-  if (r.path) openPath(r.path);
+api("start").then(async r => {
+  if (r.path) await openPath(r.path);
   if (!store.get("pick123-help")) help();
 });

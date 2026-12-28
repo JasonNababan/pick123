@@ -34,6 +34,25 @@ if ($app.HasExited) { throw "the app closed by itself" }
 Stop-Process $app
 foreach ($f in "Good\a.png", "Maybe\b.png", "Bad\c.png", "d.png") { if (!(Test-Path "$photos\$f")) { throw "missing $f" } }
 
+# Second round: open the app empty and drop the folder into the window.
+$env:DROP = $photos
+$source = Start-Process powershell "-STA -File installer\dragsource.ps1" -PassThru
+$app = Start-Process $exe -PassThru
+Start-Sleep 8
+$shell.AppActivate($app.Id) | Out-Null
+[Windows.Forms.SendKeys]::SendWait("{ENTER}"); Start-Sleep 1; Shot "5-start"
+Add-Type -Namespace W -Name Mouse -MemberDefinition '[DllImport("user32.dll")] public static extern void mouse_event(uint f, int x, int y, uint d, UIntPtr e);'
+function Move($x, $y) { [Windows.Forms.Cursor]::Position = New-Object Drawing.Point $x, $y; [W.Mouse]::mouse_event(1, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 120 }
+Move 60 60; [W.Mouse]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 300
+foreach ($i in 1..12) { Move (60 + 35 * $i) (60 + 25 * $i) }
+Shot "6-drag"
+[W.Mouse]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 3
+$shell.AppActivate($app.Id) | Out-Null
+Shot "7-dropped"
+foreach ($k in "1", "{ENTER}", "{ENTER}") { [Windows.Forms.SendKeys]::SendWait($k); Start-Sleep 1 }
+Stop-Process $app, $source
+if (!(Test-Path "$photos\Good\d.png")) { throw "dropping a folder did not work" }
+
 Start-Process "$env:LOCALAPPDATA\Programs\Pick123\Uninstall.exe" "/S" -Wait
 Start-Sleep 4
 if (Test-Path $exe) { throw "still there after uninstall" }

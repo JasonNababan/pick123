@@ -30,6 +30,7 @@ func main() {
 		Title:            "Pick123",
 		Width:            1280,
 		Height:           820,
+		WindowStartState: options.Maximised,
 		MinWidth:         900,
 		MinHeight:        600,
 		BackgroundColour: &options.RGBA{R: 43, G: 43, B: 42, A: 255},
