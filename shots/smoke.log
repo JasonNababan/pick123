@@ -1,0 +1,34 @@
+**********************
+PowerShell transcript start
+Start time: 20261228050208
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\2494b375-6eb0-485e-877c-1412c7dd27e0.ps1'
+Process ID: 6180
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is smoke.log
+C:\Users\runneradmin\AppData\Local\Temp\Test photos\Bad
+C:\Users\runneradmin\AppData\Local\Temp\Test photos\Good
+C:\Users\runneradmin\AppData\Local\Temp\Test photos\Maybe
+C:\Users\runneradmin\AppData\Local\Temp\Test photos\d.png
+C:\Users\runneradmin\AppData\Local\Temp\Test photos\Bad\c.png
+C:\Users\runneradmin\AppData\Local\Temp\Test photos\Good\a.png
+C:\Users\runneradmin\AppData\Local\Temp\Test photos\Maybe\b.png
+All good.
+PS>$global:?
+True
+**********************
+PowerShell transcript end
+End time: 20261228050255
+**********************
