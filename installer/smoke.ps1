@@ -42,9 +42,9 @@ Start-Sleep 8
 $shell.AppActivate($app.Id) | Out-Null
 [Windows.Forms.SendKeys]::SendWait("{ENTER}"); Start-Sleep 1; Shot "5-start"
 Add-Type -Namespace W -Name Mouse -MemberDefinition '[DllImport("user32.dll")] public static extern void mouse_event(uint f, int x, int y, uint d, UIntPtr e);'
-function Move($x, $y) { [Windows.Forms.Cursor]::Position = New-Object Drawing.Point $x, $y; [W.Mouse]::mouse_event(1, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 120 }
-Move 60 60; [W.Mouse]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 300
-foreach ($i in 1..12) { Move (60 + 35 * $i) (60 + 25 * $i) }
+function MouseTo($x, $y) { [Windows.Forms.Cursor]::Position = New-Object Drawing.Point $x, $y; [W.Mouse]::mouse_event(1, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 120 }
+MouseTo 60 60; [W.Mouse]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 300
+foreach ($i in 1..12) { MouseTo (60 + 35 * $i) (60 + 25 * $i) }
 Shot "6-drag"
 [W.Mouse]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 3
 $shell.AppActivate($app.Id) | Out-Null
