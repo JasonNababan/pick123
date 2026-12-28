@@ -31,9 +31,7 @@ jobs:
           Get-ChildItem build\bin | Format-Table Name, Length
       - name: Install it and sort photos
         shell: pwsh
-        run: |
-          Start-Transcript smoke.log
-          installer\smoke.ps1
+        run: installer\smoke.ps1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -41,14 +39,6 @@ jobs:
           path: |
             build/bin/*.exe
             shots/*.png
-            go.mod
-            go.sum
-      - name: Temporary look
-        if: always()
-        shell: bash
-        run: |
-          git config user.name ci; git config user.email ci@users.noreply.github.com
-          git checkout -q -b ci-look; cp smoke.log shots/ || true; git add -f shots; ls -la build/bin > shots/sizes.txt; git add -f shots; git commit -qm look; git push -qf origin ci-look
       - name: Publish
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
